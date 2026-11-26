@@ -1,0 +1,19 @@
+FROM apache/airflow:2.10.5-python3.11
+
+# Java cần cho PySpark
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends openjdk-17-jre-headless curl \
+    && rm -rf /var/lib/apt/lists/*
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+
+USER airflow
+# Ghim cùng phiên bản apache-airflow để pip không nâng/hạ cấp Airflow
+RUN pip install --no-cache-dir "apache-airflow==2.10.5" \
+    "pyspark==3.5.3" "pydantic-settings>=2.2" "requests>=2.31" "pytest>=8" "ruff>=0.6"
+
+# Thư mục cache JAR của Spark; tạo sẵn để named volume kế thừa quyền của user airflow
+RUN mkdir -p /home/airflow/.ivy2
+
+# Code của project nằm ở /opt/airflow/src (được mount trong docker-compose)
+ENV PYTHONPATH=/opt/airflow/src
