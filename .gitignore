@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+spark-warehouse/
+metastore_db/
+derby.log
+dbt/target/
+dbt/logs/
+.DS_Store
